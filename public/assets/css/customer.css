@@ -1,0 +1,2753 @@
+
+:root {
+    --primary: #A83D1D;
+    --primary-hover: #873016;
+    --dark: #33231B;
+    --background: #F6F2E9;
+    --surface: #FFFCF6;
+    --peach: #F0DCC7;
+    --border: #E4D9CB;
+    --muted: #827267;
+    --success-bg: #E3EAD5;
+    --success-text: #425B32;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--background);
+    color: var(--dark);
+    padding-bottom: 100px;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* HEADER */
+
+.customer-header {
+    background: var(--dark);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 16px 0;
+}
+
+.header-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+}
+
+.brand-icon {
+    width: 42px;
+    height: 42px;
+    background: var(--primary);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+}
+
+.notification-button {
+    border: 1px solid #FFFFFF30;
+    background: transparent;
+    color: white;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+}
+
+/* MAIN CONTENT */
+
+.main-content {
+    max-width: 1100px;
+    margin: auto;
+    padding: 24px 20px;
+}
+
+.section-label {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.text-muted-custom {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* HERO */
+
+.hero-card {
+    background: var(--peach);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 28px;
+    overflow: hidden;
+}
+
+.hero-title {
+    font-size: clamp(32px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin: 12px 0;
+}
+
+.hero-description {
+    color: #796252;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.hero-image {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+}
+
+.hero-placeholder {
+    min-height: 180px;
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+    font-size: 110px;
+}
+
+/* CARDS */
+
+.custom-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 22px;
+}
+
+.search-card {
+    margin-top: 20px;
+}
+
+.field-label {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--muted);
+}
+
+.form-control,
+.form-select {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 14px;
+    color: var(--dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #A83D1D15;
+    background: white;
+}
+
+/* BUTTON */
+
+.btn-primary-custom {
+    background: var(--primary);
+    border: 1px solid var(--primary);
+    color: white;
+    padding: 13px 20px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.btn-primary-custom:hover {
+    background: var(--primary-hover);
+    color: white;
+}
+
+.btn-outline-custom {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    padding: 10px 16px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.btn-outline-custom:hover {
+    background: var(--primary);
+    color: white;
+}
+
+/* CAR LIST */
+
+.car-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    overflow: hidden;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+.car-card:hover {
+    transform: translateY(-3px);
+}
+
+.car-image-wrapper {
+    background: #EFE8DD;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 12px;
+}
+
+.car-placeholder {
+    font-size: 65px;
+    color: #B5A08B;
+}
+
+.car-body {
+    padding: 18px;
+}
+
+.car-name {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.car-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    color: var(--muted);
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.car-price {
+    color: var(--primary);
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.status-available {
+    display: inline-block;
+    background: var(--success-bg);
+    color: var(--success-text);
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* BOTTOM NAVIGATION */
+
+.bottom-navigation {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--dark);
+    padding: 10px 12px;
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 1000;
+}
+
+.navigation-content {
+    max-width: 650px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.nav-item-custom {
+    color: #E5D2BF;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 10px 4px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.nav-item-custom i {
+    font-size: 21px;
+}
+
+.nav-item-custom.active,
+.nav-item-custom:hover {
+    background: var(--peach);
+    color: var(--primary);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+    .main-content {
+        padding: 16px;
+    }
+
+    .hero-card {
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .custom-card {
+        padding: 18px;
+    }
+
+    .hero-image {
+        height: 160px;
+    }
+
+    .hero-placeholder {
+        min-height: 140px;
+        font-size: 85px;
+    }
+
+    .section-title {
+        font-size: 20px;
+    }
+}
+
+/* ==================================
+   KATALOG MOBIL PELANGGAN
+================================== */
+
+.catalog-page {
+    --catalog-primary: #A83D1D;
+    --catalog-dark: #33231B;
+    --catalog-bg: #F4F1E8;
+    --catalog-surface: #FFFCF7;
+    --catalog-border: #E4D9CB;
+    --catalog-muted: #8A7B70;
+    --catalog-peach: #F0DCC7;
+
+    padding: 24px 18px 110px;
+    color: var(--catalog-dark);
+}
+
+.catalog-heading {
+    margin-bottom: 24px;
+}
+
+.catalog-eyebrow {
+    color: var(--catalog-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.catalog-heading h1 {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.catalog-heading p {
+    color: var(--catalog-muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* SEARCH AND FILTER */
+
+.catalog-filter {
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 18px;
+    padding: 16px;
+    margin-bottom: 22px;
+}
+
+.catalog-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background: var(--catalog-bg);
+    border: 1px solid var(--catalog-border);
+    border-radius: 12px;
+}
+
+.catalog-search i {
+    color: var(--catalog-muted);
+    font-size: 18px;
+}
+
+.catalog-search input {
+    width: 100%;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: var(--catalog-dark);
+    font-size: 13px;
+}
+
+.catalog-search button {
+    background: var(--catalog-primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.catalog-filter-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin: 6px 0;
+}
+
+.catalog-filter .form-select {
+    background-color: var(--catalog-bg);
+    border: 1px solid var(--catalog-border);
+    border-radius: 10px;
+    min-height: 43px;
+    color: var(--catalog-dark);
+    font-size: 12px;
+}
+
+.catalog-filter .form-select:focus {
+    border-color: var(--catalog-primary);
+    box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.1);
+}
+
+.catalog-reset-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 11px 20px;
+    border: 1px solid var(--catalog-border);
+    border-radius: 10px;
+    color: var(--catalog-dark);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* CATEGORY CHIPS */
+
+.catalog-category-list {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 18px;
+    scrollbar-width: thin;
+}
+
+.catalog-category-chip {
+    flex-shrink: 0;
+    padding: 9px 17px;
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    color: var(--catalog-dark);
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.catalog-category-chip.active,
+.catalog-category-chip:hover {
+    background: var(--catalog-primary);
+    border-color: var(--catalog-primary);
+    color: white;
+}
+
+/* RESULT HEADING */
+
+.catalog-result-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.catalog-result-heading strong {
+    font-size: 14px;
+}
+
+.catalog-result-heading small {
+    color: var(--catalog-muted);
+    font-size: 11px;
+}
+
+/* CAR GRID */
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.catalog-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.catalog-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(51, 35, 27, 0.08);
+}
+
+.catalog-image-wrapper {
+    position: relative;
+    background: var(--catalog-peach);
+}
+
+.catalog-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.catalog-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    color: var(--catalog-primary);
+    font-size: 48px;
+}
+
+.catalog-availability {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 5px 8px;
+    background: #E3EFDF;
+    color: #466C3B;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.catalog-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 14px;
+}
+
+.catalog-category {
+    color: var(--catalog-primary);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.catalog-car-name {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+}
+
+.catalog-specifications {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    color: var(--catalog-muted);
+    font-size: 10px;
+    margin-bottom: 16px;
+}
+
+.catalog-specifications span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.catalog-specifications i {
+    font-size: 13px;
+}
+
+.catalog-price-section {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--catalog-border);
+    margin-bottom: 12px;
+}
+
+.catalog-price {
+    color: var(--catalog-primary);
+    font-size: 17px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.catalog-price-section small {
+    color: var(--catalog-muted);
+    font-size: 10px;
+}
+
+.catalog-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--catalog-primary);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.catalog-button:hover {
+    background: #8C3017;
+    color: white;
+}
+
+.catalog-button:disabled {
+    background: var(--catalog-border);
+    color: var(--catalog-muted);
+    cursor: not-allowed;
+}
+
+/* EMPTY STATE AND PAGINATION */
+
+.catalog-empty {
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 18px;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.catalog-empty > i {
+    display: block;
+    font-size: 55px;
+    color: var(--catalog-primary);
+    margin-bottom: 20px;
+}
+
+.catalog-empty h3 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.catalog-empty p {
+    color: var(--catalog-muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.catalog-empty .catalog-button {
+    display: inline-flex;
+    margin-top: 10px;
+    padding: 12px 20px;
+}
+
+.catalog-pagination {
+    margin-top: 25px;
+    overflow-x: auto;
+}
+
+.catalog-pagination .pagination {
+    --bs-pagination-color: #A83D1D;
+    --bs-pagination-active-bg: #A83D1D;
+    --bs-pagination-active-border-color: #A83D1D;
+    --bs-pagination-hover-color: #8C3017;
+}
+
+/* CAR DETAIL */
+
+.catalog-back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--catalog-muted);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.car-detail-image-box {
+    background: var(--catalog-peach);
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.car-detail-image {
+    display: block;
+    width: 100%;
+    max-height: 400px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.car-detail-placeholder {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 10;
+    color: var(--catalog-primary);
+    font-size: 85px;
+}
+
+.car-detail-panel {
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 20px;
+    padding: 20px;
+}
+
+.car-detail-title {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 24px;
+}
+
+.detail-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.detail-status.available {
+    background: #E3EFDF;
+    color: #466C3B;
+}
+
+.detail-status.unavailable {
+    background: #FCE8DC;
+    color: #A83D1D;
+}
+
+.car-detail-spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.car-detail-spec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: var(--catalog-bg);
+    border-radius: 14px;
+    padding: 15px 8px;
+    text-align: center;
+}
+
+.car-detail-spec i {
+    font-size: 24px;
+    color: var(--catalog-primary);
+}
+
+.car-detail-spec small {
+    font-size: 10px;
+    color: var(--catalog-muted);
+}
+
+.car-detail-spec strong {
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.car-detail-section-title {
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.car-detail-description {
+    color: var(--catalog-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.car-detail-price small {
+    color: var(--catalog-muted);
+    font-size: 12px;
+}
+
+.car-detail-price h2 {
+    color: var(--catalog-primary);
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 6px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 360px) {
+
+    .catalog-page {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .catalog-grid {
+        gap: 8px;
+    }
+
+    .catalog-card-body {
+        padding: 10px;
+    }
+
+    .catalog-price {
+        font-size: 14px;
+    }
+
+    .catalog-car-name {
+        font-size: 13px;
+    }
+}
+
+@media (min-width: 992px) {
+
+    .catalog-grid {
+        gap: 20px;
+    }
+
+    .catalog-card-body {
+        padding: 18px;
+    }
+
+    .catalog-car-name {
+        font-size: 18px;
+    }
+}
+
+/* ==================================
+   KATALOG EMPTY STATE / NOT FOUND
+================================== */
+
+.catalog-empty {
+    padding: 45px 24px;
+    text-align: center;
+    background: var(--catalog-surface);
+    border: 1px solid var(--catalog-border);
+    border-radius: 20px;
+}
+
+.catalog-empty-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    background: var(--catalog-peach);
+    color: var(--catalog-primary);
+    border-radius: 50%;
+    font-size: 36px;
+}
+
+.catalog-empty-icon span {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    background: var(--catalog-primary);
+    color: #FFFFFF;
+    border: 3px solid var(--catalog-surface);
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+.catalog-empty-label {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--catalog-primary);
+    margin-bottom: 12px;
+}
+
+.catalog-empty h3 {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--catalog-dark);
+    margin-bottom: 12px;
+}
+
+.catalog-empty p {
+    max-width: 420px;
+    margin: 0 auto 24px;
+    color: var(--catalog-muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.catalog-empty-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+}
+
+.catalog-empty-actions .catalog-button {
+    min-width: 180px;
+    margin-top: 0;
+    padding: 13px 24px;
+}
+
+.catalog-empty-home {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--catalog-primary);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.catalog-empty-home:hover {
+    color: #8C3017;
+    text-decoration: underline;
+}
+
+@media (max-width: 576px) {
+
+    .catalog-empty {
+        padding: 35px 18px;
+    }
+
+    .catalog-empty h3 {
+        font-size: 20px;
+    }
+
+    .catalog-empty-icon {
+        width: 75px;
+        height: 75px;
+        font-size: 30px;
+    }
+}
+
+/* ==================================
+   JADWAL DAN BIAYA PENYEWAAN
+================================== */
+
+.booking-panel {
+    padding-top: 22px;
+    border-top: 1px solid #E4D9CB;
+}
+
+.booking-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #33231B;
+    margin-bottom: 8px;
+}
+
+.booking-description {
+    color: #8A7B70;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.booking-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #33231B;
+    margin-bottom: 8px;
+}
+
+.booking-label i {
+    color: #A83D1D;
+}
+
+.booking-panel .form-control,
+.booking-panel .form-select {
+    min-height: 48px;
+    background-color: #F4F1E8;
+    border: 1px solid #E4D9CB;
+    border-radius: 10px;
+    color: #33231B;
+    font-size: 13px;
+}
+
+.booking-panel .form-control:focus,
+.booking-panel .form-select:focus {
+    border-color: #A83D1D;
+    box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.10);
+}
+
+.booking-summary {
+    background: #F4F1E8;
+    border: 1px solid #E4D9CB;
+    border-radius: 15px;
+    padding: 20px;
+    margin-top: 22px;
+}
+
+.booking-summary h3 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #33231B;
+    margin-bottom: 20px;
+}
+
+.booking-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.booking-summary-row:last-child {
+    margin-bottom: 0;
+}
+
+.booking-total {
+    font-size: 23px;
+    font-weight: 800;
+    color: #A83D1D;
+    overflow-wrap: anywhere;
+}
+
+.booking-message {
+    padding: 15px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.7;
+    margin: 16px 0;
+}
+
+.booking-success {
+    background: #E3EFDF;
+    border: 1px solid #BCD5B4;
+    color: #466C3B;
+}
+
+.booking-error {
+    background: #FBE5DF;
+    border: 1px solid #EBC0B5;
+    color: #A83D1D;
+}
+
+.catalog-schedule-info {
+    background: #F0DCC7;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #33231B;
+}
+
+.catalog-schedule-info strong,
+.catalog-schedule-info a {
+    color: #A83D1D;
+}
+
+@media (max-width: 576px) {
+
+    .booking-summary {
+        padding: 15px;
+    }
+
+    .booking-total {
+        font-size: 18px;
+    }
+}
+
+/* ==================================
+   SISTEM PEMESANAN MOBIL
+================================== */
+
+[hidden] {
+    display: none !important;
+}
+
+.booking-page {
+    max-width: 720px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.booking-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #A83D1D;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.booking-back:hover {
+    color: #8C3017;
+}
+
+.booking-page-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: #33231B;
+    margin-bottom: 12px;
+}
+
+.booking-card-title {
+    font-size: 17px;
+    font-weight: 800;
+    color: #33231B;
+    margin-bottom: 20px;
+}
+
+.booking-car-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.booking-car-image {
+    width: 130px;
+    height: 110px;
+    flex-shrink: 0;
+    border-radius: 14px;
+    background: #F0DCC7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.booking-car-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.booking-car-image i {
+    font-size: 40px;
+    color: #A83D1D;
+}
+
+.booking-car-name {
+    font-size: 20px;
+    font-weight: 800;
+    color: #33231B;
+    margin-bottom: 6px;
+}
+
+.booking-car-price {
+    font-size: 14px;
+    font-weight: 800;
+    color: #A83D1D;
+}
+
+.booking-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid #E4D9CB;
+}
+
+.booking-detail-row:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.booking-detail-row i {
+    color: #A83D1D;
+    font-size: 20px;
+}
+
+.booking-detail-row small {
+    display: block;
+    color: #8A7B70;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.booking-detail-row strong {
+    display: block;
+    color: #33231B;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.booking-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 12px;
+    background: #F0DCC7;
+    color: #33231B;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.booking-notice i {
+    font-size: 18px;
+    color: #A83D1D;
+}
+
+.booking-success-card {
+    text-align: center;
+    padding: 35px 25px;
+}
+
+.booking-success-icon {
+    width: 90px;
+    height: 90px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 24px;
+    background: #E3EFDF;
+    color: #466C3B;
+    border-radius: 50%;
+    font-size: 45px;
+}
+
+.booking-code-box {
+    background: #F4F1E8;
+    border: 1px dashed #CDB9A7;
+    border-radius: 12px;
+    padding: 20px 12px;
+    margin: 24px 0 16px;
+}
+
+.booking-code-box small {
+    display: block;
+    color: #8A7B70;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.booking-code-box strong {
+    display: block;
+    color: #A83D1D;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+}
+
+.booking-pending-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: #FFF0CF;
+    color: #946200;
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.booking-success-details {
+    text-align: left;
+    background: #F4F1E8;
+    border: 1px solid #E4D9CB;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+#continueBookingButton {
+    background: #A83D1D;
+    color: #FFFFFF;
+    text-decoration: none;
+}
+
+#continueBookingButton:hover {
+    background: #8C3017;
+}
+
+@media (max-width: 576px) {
+
+    .booking-page-title {
+        font-size: 24px;
+    }
+
+    .booking-car-info {
+        gap: 14px;
+    }
+
+    .booking-car-image {
+        width: 95px;
+        height: 90px;
+    }
+
+    .booking-car-name {
+        font-size: 17px;
+    }
+
+    .booking-success-card {
+        padding: 25px 16px;
+    }
+
+    .booking-code-box strong {
+        font-size: 16px;
+    }
+
+    .booking-success-details {
+        padding: 15px;
+    }
+}
+
+/* =========================================
+   HALAMAN PESANAN PELANGGAN
+========================================= */
+
+.booking-list-page {
+    padding-bottom: 24px;
+}
+
+/* Ringkasan pesanan */
+
+.booking-stat-card {
+    height: 100%;
+    padding: 20px;
+}
+
+.booking-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #e8f3ec;
+    color: #166534;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.booking-stat-number {
+    color: #166534;
+    font-size: 28px;
+    font-weight: 800;
+    margin-top: 5px;
+    margin-bottom: 0;
+}
+
+/* Kartu pesanan */
+
+.booking-list-card {
+    padding: 20px;
+    height: 100%;
+}
+
+.booking-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.booking-list-code {
+    font-size: 13px;
+    font-weight: 700;
+    color: #334155;
+    overflow-wrap: anywhere;
+    margin-top: 4px;
+}
+
+/* Status pesanan */
+
+.booking-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.booking-status-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.booking-status-approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.booking-status-rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.booking-status-ongoing {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.booking-status-cancelled {
+    background: #e2e8f0;
+    color: #475569;
+}
+
+/* Informasi kendaraan */
+
+.booking-list-car {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.booking-list-image {
+    width: 120px;
+    height: 85px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #f3f6f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.booking-list-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.booking-list-image i {
+    font-size: 34px;
+    color: #94a39a;
+}
+
+.booking-list-car-name {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+.booking-list-price {
+    font-size: 20px;
+    font-weight: 800;
+    color: #166534;
+}
+
+/* Notifikasi pesanan */
+
+.booking-notice {
+    margin-top: 20px;
+    padding: 12px 14px;
+    font-size: 12px;
+    line-height: 1.6;
+    border-radius: 10px;
+}
+
+.notice-pending {
+    background: #fffbeb;
+    color: #92400e;
+}
+
+.notice-approved {
+    background: #f0fdf4;
+    color: #166534;
+}
+
+.notice-rejected {
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+/* Tampilan ketika pesanan kosong */
+
+.booking-empty-state {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.booking-empty-state > i {
+    font-size: 48px;
+    color: #166534;
+}
+
+/* Pagination */
+
+.booking-list-page .page-link {
+    color: #166534;
+}
+
+.booking-list-page .active > .page-link {
+    background-color: #166534;
+    border-color: #166534;
+    color: #ffffff;
+}
+
+/* Responsive mobile */
+
+@media (max-width: 576px) {
+
+    .booking-list-card {
+        padding: 15px;
+    }
+
+    .booking-list-image {
+        width: 95px;
+        height: 75px;
+    }
+
+    .booking-list-car-name {
+        font-size: 16px;
+    }
+
+    .booking-list-price {
+        font-size: 18px;
+    }
+
+    .booking-stat-card {
+        padding: 15px;
+    }
+
+    .booking-stat-number {
+        font-size: 24px;
+    }
+
+}
+
+/* =========================================
+   HALAMAN DETAIL PESANAN PELANGGAN
+   STEP 14.3.5
+========================================= */
+
+/* Halaman utama */
+
+.booking-detail-page {
+    padding-bottom: 30px;
+}
+
+.booking-detail-page .booking-page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+}
+
+/* Tombol kembali */
+
+.booking-detail-page > .btn-outline-custom {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-radius: 12px;
+    padding: 10px 16px;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Kartu detail pesanan */
+
+.booking-detail-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(51, 35, 27, 0.04);
+}
+
+.booking-detail-card hr {
+    border-color: var(--border);
+    opacity: 1;
+    margin: 20px 0;
+}
+
+/* Judul pada setiap kartu */
+
+.booking-detail-card .section-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.booking-detail-card .section-title > i {
+    color: var(--primary);
+    font-size: 20px;
+}
+
+/* Kode dan status pemesanan */
+
+.booking-detail-page .booking-list-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.booking-detail-page .booking-list-header .fw-bold {
+    color: var(--dark);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+.booking-detail-page .booking-status {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 12px;
+    border-radius: 20px;
+}
+
+/* Informasi kendaraan */
+
+.booking-detail-page .booking-list-car {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.booking-detail-page .booking-list-car > div:last-child {
+    min-width: 0;
+}
+
+/* Foto kendaraan */
+
+.booking-detail-page .booking-list-image {
+    width: 180px;
+    height: 125px;
+    flex-shrink: 0;
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.booking-detail-page .booking-list-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.booking-detail-page .booking-list-image i {
+    font-size: 42px;
+    color: var(--muted);
+}
+
+/* Nama kendaraan */
+
+.booking-detail-page .booking-list-car-name {
+    color: var(--dark);
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+/* Jadwal penyewaan */
+
+.booking-schedule-box {
+    height: 100%;
+    background: var(--background);
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 18px !important;
+}
+
+.booking-schedule-box .fw-bold {
+    color: var(--dark);
+    font-size: 17px;
+    font-weight: 800 !important;
+}
+
+.booking-schedule-box .text-muted-custom {
+    font-size: 12px;
+}
+
+/* Informasi penyewaan */
+
+.booking-detail-card .fw-semibold {
+    color: var(--dark);
+    font-size: 14px;
+}
+
+/* Rincian biaya */
+
+.booking-detail-page .booking-summary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.booking-detail-page .booking-summary-row > strong {
+    color: var(--dark);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* Total biaya */
+
+.booking-detail-page .booking-summary-row
+.booking-list-price {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .booking-detail-card {
+        padding: 20px;
+    }
+
+    .booking-detail-page .booking-list-car-name {
+        font-size: 21px;
+    }
+
+    .booking-detail-page .booking-list-image {
+        width: 160px;
+        height: 115px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .booking-detail-page {
+        padding-bottom: 20px;
+    }
+
+    .booking-detail-page .booking-page-title {
+        font-size: 26px;
+    }
+
+    .booking-detail-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .booking-detail-card .section-title {
+        font-size: 18px;
+    }
+
+    .booking-detail-card .section-title > i {
+        font-size: 17px;
+    }
+
+    .booking-detail-page .booking-list-car {
+        gap: 14px;
+    }
+
+    .booking-detail-page .booking-list-image {
+        width: 110px;
+        height: 90px;
+    }
+
+    .booking-detail-page .booking-list-car-name {
+        font-size: 17px;
+    }
+
+    .booking-detail-page .booking-list-header .fw-bold {
+        font-size: 13px;
+    }
+
+    .booking-detail-page .booking-status {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+
+    .booking-schedule-box {
+        padding: 14px !important;
+    }
+
+    .booking-schedule-box .fw-bold {
+        font-size: 15px;
+    }
+
+    .booking-detail-page .booking-summary-row
+    .booking-list-price {
+        font-size: 21px;
+    }
+
+}
+
+/* Layar ponsel sangat kecil */
+
+@media (max-width: 360px) {
+
+    .booking-detail-page .booking-list-car {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .booking-detail-page .booking-list-image {
+        width: 100%;
+        height: 140px;
+    }
+
+}
+
+/* =========================================
+   TIMELINE STATUS PEMESANAN
+   STEP 14.3.6
+========================================= */
+
+.booking-timeline {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Item timeline */
+
+.booking-timeline-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding-bottom: 26px;
+}
+
+.booking-timeline-item:last-child {
+    padding-bottom: 0;
+}
+
+/* Garis penghubung timeline */
+
+.booking-timeline-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+}
+
+/* Ikon timeline */
+
+.booking-timeline-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 17px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Konten timeline */
+
+.booking-timeline-content {
+    flex: 1;
+    min-width: 0;
+    padding-top: 3px;
+}
+
+.booking-timeline-content h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 5px;
+}
+
+.booking-timeline-content p {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.timeline-muted h3 {
+    color: var(--muted);
+}
+
+/* Status berhasil */
+
+.timeline-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+}
+
+/* Status menunggu */
+
+.timeline-pending {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+/* Status ditolak atau kedaluwarsa */
+
+.timeline-rejected {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Status belum diproses */
+
+.timeline-inactive {
+    background: var(--background);
+    color: var(--muted);
+    border: 1px solid var(--border);
+}
+
+/* =========================================
+   INFORMASI PEMBAYARAN
+========================================= */
+
+.payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 20px;
+}
+
+.payment-notice-icon {
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.payment-notice-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.payment-notice-content h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: inherit;
+    margin-bottom: 6px;
+}
+
+.payment-notice-content p {
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 4px;
+    margin-bottom: 0;
+    color: inherit;
+}
+
+.payment-deadline {
+    display: block;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 5px;
+}
+
+/* Peringatan pembayaran */
+
+.payment-notice-warning {
+    background: #FFFBEB;
+    color: #92400E;
+    border: 1px solid #FDE68A;
+}
+
+/* Pembayaran berhasil */
+
+.payment-notice-success {
+    background: var(--success-bg);
+    color: var(--success-text);
+    border: 1px solid #CAD9B4;
+}
+
+/* Pembayaran gagal atau terlewati */
+
+.payment-notice-danger {
+    background: #FEF2F2;
+    color: #B91C1C;
+    border: 1px solid #FECACA;
+}
+
+/* Responsive mobile */
+
+@media (max-width: 575.98px) {
+
+    .booking-timeline-item {
+        gap: 12px;
+        padding-bottom: 22px;
+    }
+
+    .booking-timeline-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 15px;
+    }
+
+    .booking-timeline-item:not(:last-child)::after {
+        left: 17px;
+        top: 35px;
+    }
+
+    .booking-timeline-content h3 {
+        font-size: 13px;
+    }
+
+    .payment-notice {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .payment-deadline {
+        font-size: 13px;
+    }
+
+}
+
+/* =========================================
+   HALAMAN INSTRUKSI PEMBAYARAN
+   STEP 14.4.5
+========================================= */
+
+/* Halaman utama */
+
+.payment-page {
+    padding-bottom: 30px;
+}
+
+.payment-page .booking-page-title {
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+/* Kartu pembayaran */
+
+.payment-page .payment-order-card,
+.payment-page .payment-bank-card,
+.payment-page .payment-guide-card,
+.payment-page .payment-upload-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 4px 15px rgba(51, 35, 27, 0.04);
+}
+
+/* Judul kartu */
+
+.payment-page .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+.payment-page .section-title i {
+    color: var(--primary);
+}
+
+/* =========================================
+   BATAS WAKTU PEMBAYARAN
+========================================= */
+
+.payment-page > .payment-notice {
+    margin-top: 0;
+    padding: 18px 20px;
+    border-radius: 14px;
+    align-items: center;
+}
+
+.payment-page > .payment-notice .payment-notice-icon {
+    font-size: 28px;
+}
+
+.payment-page > .payment-notice h4 {
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+.payment-page > .payment-notice .payment-deadline {
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.payment-page > .payment-notice p {
+    font-size: 12px;
+}
+
+/* =========================================
+   RINGKASAN PESANAN
+========================================= */
+
+.payment-page .booking-list-header {
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-page .booking-list-image {
+    width: 160px;
+    height: 115px;
+    background: var(--background);
+    border-radius: 14px;
+}
+
+.payment-page .booking-list-car-name {
+    font-size: 21px;
+    font-weight: 800;
+}
+
+/* Rincian harga */
+
+.payment-page .booking-summary-row {
+    font-size: 13px;
+    gap: 10px;
+}
+
+/* =========================================
+   NOMINAL PEMBAYARAN
+========================================= */
+
+.payment-page .payment-amount-box {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 14px !important;
+    padding: 20px !important;
+}
+
+.payment-page .payment-amount-box small {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.payment-page .payment-amount-box .booking-list-price {
+    font-size: 30px;
+    color: var(--primary);
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   INFORMASI REKENING BANK
+========================================= */
+
+.payment-page .payment-bank-card .text-muted-custom {
+    font-size: 12px;
+}
+
+.payment-page .payment-bank-card .fw-bold {
+    font-size: 15px;
+    color: var(--dark);
+    overflow-wrap: anywhere;
+}
+
+/* Nomor rekening */
+
+.payment-page .payment-account-number {
+    background: var(--background);
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+}
+
+.payment-page .payment-account-number strong {
+    color: var(--dark);
+    font-size: 20px !important;
+    font-weight: 800;
+    letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Notifikasi mode pengembangan */
+
+.payment-page .payment-bank-card .payment-notice {
+    margin-top: 20px;
+}
+
+/* =========================================
+   PETUNJUK PEMBAYARAN
+========================================= */
+
+.payment-page .payment-guide-card .alert {
+    border-radius: 12px;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.payment-page .payment-instruction-list {
+    padding-left: 24px !important;
+}
+
+.payment-page .payment-instruction-list li {
+    padding-left: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--dark);
+}
+
+.payment-page .payment-instruction-list li::marker {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* =========================================
+   AREA UPLOAD BUKTI PEMBAYARAN
+========================================= */
+
+.payment-page .payment-upload-placeholder {
+    background: var(--background);
+    border: 2px dashed var(--border) !important;
+    border-radius: 14px !important;
+    padding: 30px 18px !important;
+}
+
+.payment-page .payment-upload-placeholder > i {
+    font-size: 42px !important;
+    color: var(--primary);
+}
+
+.payment-page .payment-upload-placeholder .fw-semibold {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 700 !important;
+}
+
+.payment-page .payment-upload-placeholder small {
+    display: block;
+    margin-top: 6px;
+    font-size: 12px;
+}
+
+/* Tombol upload */
+
+.payment-page .payment-upload-card .btn-primary-custom {
+    padding: 13px 16px;
+    font-size: 13px;
+    border-radius: 12px;
+    font-weight: 700;
+}
+
+/* Tombol ketika upload belum diaktifkan */
+
+.payment-page .payment-upload-card
+.btn-primary-custom:disabled {
+    background: var(--border);
+    border-color: var(--border);
+    color: var(--muted);
+    opacity: 0.8;
+    cursor: not-allowed;
+    pointer-events: auto;
+}
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 991.98px) {
+
+    .payment-page .payment-order-card,
+    .payment-page .payment-bank-card,
+    .payment-page .payment-guide-card,
+    .payment-page .payment-upload-card {
+        padding: 20px;
+    }
+
+    .payment-page .booking-page-title {
+        font-size: 28px;
+    }
+
+    .payment-page .payment-amount-box
+    .booking-list-price {
+        font-size: 27px;
+    }
+
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .payment-page {
+        padding-bottom: 20px;
+    }
+
+    .payment-page .booking-page-title {
+        font-size: 25px;
+    }
+
+    .payment-page .payment-order-card,
+    .payment-page .payment-bank-card,
+    .payment-page .payment-guide-card,
+    .payment-page .payment-upload-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .payment-page .section-title {
+        font-size: 18px;
+    }
+
+    .payment-page > .payment-notice {
+        padding: 14px;
+        align-items: flex-start;
+    }
+
+    .payment-page > .payment-notice
+    .payment-notice-icon {
+        font-size: 23px;
+    }
+
+    .payment-page > .payment-notice
+    .payment-deadline {
+        font-size: 16px;
+    }
+
+    .payment-page .booking-list-image {
+        width: 105px;
+        height: 85px;
+    }
+
+    .payment-page .booking-list-car-name {
+        font-size: 17px;
+    }
+
+    .payment-page .payment-amount-box {
+        padding: 16px !important;
+    }
+
+    .payment-page .payment-amount-box
+    .booking-list-price {
+        font-size: 24px;
+    }
+
+    .payment-page .payment-account-number strong {
+        font-size: 17px !important;
+    }
+
+    .payment-page .payment-instruction-list li {
+        font-size: 13px;
+    }
+
+    .payment-page .payment-upload-placeholder {
+        padding: 24px 14px !important;
+    }
+
+}
+
+/* Layar ponsel sangat kecil */
+
+@media (max-width: 360px) {
+
+    .payment-page .booking-list-image {
+        width: 100%;
+        height: 140px;
+    }
+
+    .payment-page .payment-amount-box
+    .booking-list-price {
+        font-size: 21px;
+    }
+
+}
+
+/* =========================================
+   UPLOAD BUKTI PEMBAYARAN
+   STEP 14.5.5
+========================================= */
+
+/* Area pemilihan file */
+
+.payment-page .payment-upload-placeholder {
+    background: var(--background);
+    border: 2px dashed #C5A58D !important;
+    border-radius: 16px !important;
+    padding: 28px 18px !important;
+    transition: border-color 0.2s ease;
+}
+
+.payment-page .payment-upload-placeholder:focus-within {
+    border-color: var(--primary) !important;
+}
+
+.payment-page .payment-upload-placeholder > i {
+    color: var(--primary);
+    font-size: 44px !important;
+}
+
+.payment-page .payment-upload-placeholder .fw-semibold {
+    color: var(--dark);
+    font-size: 15px;
+    font-weight: 700 !important;
+}
+
+.payment-page .payment-upload-placeholder small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   INPUT FILE
+========================================= */
+
+.payment-page .payment-upload-card input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    background: var(--surface);
+    color: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 12px;
+    padding: 10px 12px;
+}
+
+.payment-page input[type="file"]::file-selector-button {
+    background: var(--primary);
+    color: #ffffff;
+    border-right: 1px solid var(--border);
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.payment-page input[type="file"]:hover::file-selector-button {
+    background: var(--primary-hover);
+    color: #ffffff;
+}
+
+.payment-page .payment-upload-card input[type="file"]:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.12);
+}
+
+/* Input ketika terjadi kesalahan */
+
+.payment-page .payment-upload-card input[type="file"].is-invalid {
+    border-color: #DC2626;
+}
+
+.payment-page .payment-upload-card input[type="file"].is-invalid:focus {
+    border-color: #DC2626;
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+/* =========================================
+   PREVIEW BUKTI PEMBAYARAN
+========================================= */
+
+.payment-page .payment-preview {
+    background: var(--surface);
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 16px !important;
+}
+
+.payment-page .payment-preview h6 {
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 800 !important;
+}
+
+.payment-page .payment-preview h6 > i {
+    color: var(--primary);
+}
+
+/* Memastikan preview tersembunyi */
+
+.payment-page #paymentPreview[hidden],
+.payment-page #paymentPreviewError[hidden] {
+    display: none !important;
+}
+
+/* Wadah gambar preview */
+
+.payment-page .payment-preview-image {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px !important;
+    padding: 12px !important;
+    overflow: hidden;
+}
+
+/* Gambar bukti pembayaran */
+
+.payment-page .payment-preview-image img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    margin: 0 auto;
+    border-radius: 8px !important;
+}
+
+/* =========================================
+   INFORMASI FILE
+========================================= */
+
+.payment-page .payment-preview > .d-flex:not(
+    .payment-preview-actions
+) {
+    background: var(--background);
+    border-radius: 10px;
+    padding: 12px;
+}
+
+.payment-page .payment-preview .bi-file-earmark-image {
+    color: var(--primary);
+    flex-shrink: 0;
+}
+
+.payment-page #paymentFileName {
+    color: var(--dark);
+    font-size: 13px;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+.payment-page #paymentFileSize {
+    display: block;
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+/* =========================================
+   TOMBOL GANTI DAN HAPUS
+========================================= */
+
+.payment-page .payment-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px !important;
+}
+
+.payment-page .payment-preview-actions .btn {
+    flex: 1 1 120px !important;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 10px;
+    text-align: center;
+    transition: background-color 0.2s ease,
+                color 0.2s ease;
+}
+
+/* Tombol ganti gambar */
+
+.payment-page #changePaymentProof {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: transparent;
+}
+
+.payment-page #changePaymentProof:hover {
+    background: var(--primary);
+    color: #ffffff;
+}
+
+/* Tombol hapus gambar */
+
+.payment-page #removePaymentProof {
+    background: transparent;
+    border: 1px solid #DC2626;
+    color: #B91C1C;
+}
+
+.payment-page #removePaymentProof:hover {
+    background: #DC2626;
+    color: #ffffff;
+}
+
+/* Fokus ketika menggunakan keyboard */
+
+.payment-page .payment-preview-actions .btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* =========================================
+   PESAN VALIDASI
+========================================= */
+
+.payment-page #paymentPreviewError {
+    background: #FEF2F2;
+    border: 1px solid #FECACA;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #B91C1C;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* Informasi pengembangan */
+
+.payment-page #paymentProofHelp {
+    background: #FFFBEB;
+    border: 1px solid #FDE68A;
+    border-radius: 10px;
+    padding: 12px;
+    color: #92400E;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   TOMBOL KIRIM BUKTI PEMBAYARAN
+========================================= */
+
+.payment-page #submitPaymentButton {
+    font-size: 13px;
+    font-weight: 800;
+    padding: 13px 16px;
+    border-radius: 12px;
+}
+
+.payment-page #submitPaymentButton:disabled {
+    background: var(--border);
+    border-color: var(--border);
+    color: var(--muted);
+    cursor: not-allowed;
+    opacity: 0.8;
+}
+
+/* =========================================
+   RESPONSIVE MOBILE
+========================================= */
+
+@media (max-width: 575.98px) {
+
+    .payment-page .payment-upload-placeholder {
+        padding: 22px 14px !important;
+        border-radius: 12px !important;
+    }
+
+    .payment-page .payment-upload-placeholder > i {
+        font-size: 38px !important;
+    }
+
+    .payment-page .payment-preview {
+        padding: 12px !important;
+    }
+
+    .payment-page .payment-preview-image {
+        padding: 8px !important;
+    }
+
+    .payment-page .payment-preview-image img {
+        max-height: 240px !important;
+    }
+
+    .payment-page #paymentFileName {
+        font-size: 12px;
+    }
+
+    .payment-page .payment-preview-actions .btn {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .payment-page #paymentPreviewError {
+        font-size: 11px;
+    }
+
+}
+
+/* Layar ponsel sangat kecil */
+
+@media (max-width: 360px) {
+
+    .payment-page .payment-preview-actions {
+        flex-direction: column;
+    }
+
+    .payment-page .payment-preview-actions .btn {
+        flex: 1 1 auto !important;
+        width: 100%;
+    }
+
+}
