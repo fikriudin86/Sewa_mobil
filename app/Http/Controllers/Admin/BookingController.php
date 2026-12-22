@@ -68,7 +68,7 @@ class BookingController extends Controller
     }
     public function show(Booking $booking)
     {
-        $booking->load(['user', 'car.category']);
+        $booking->load(['user', 'car.category', 'latestPayment', 'handedOverBy']);
 
         return view('admin.bookings.show', compact('booking'));
     }

@@ -52,6 +52,69 @@
 
     @endif
 
+    @if($booking->status === 'cancelled')
+
+        <div class="alert alert-danger mb-4">
+
+            <div class="fw-bold mb-2">
+
+                <i class="bi bi-calendar-x me-2"></i>
+
+                Pesanan Dibatalkan
+
+            </div>
+
+            <p class="mb-2">
+
+                {{ $booking->cancellation_reason
+                    ?? 'Pesanan ini telah dibatalkan.' }}
+
+            </p>
+
+            @if($booking->cancelled_at)
+
+                <small>
+
+                    Waktu pembatalan:
+                    {{ $booking->cancelled_at->format('d/m/Y H:i') }}
+
+                </small>
+
+            @endif
+
+        </div>
+
+    @endif
+
+    @if($booking->status === 'waiting_payment'
+        && $booking->start_date->isPast())
+
+        <div class="alert alert-warning mb-4">
+
+            <strong>Pembayaran Memerlukan Pemeriksaan</strong>
+
+            <p class="mt-2 mb-2">
+
+                Jadwal pengambilan kendaraan sudah terlewati,
+                tetapi bukti pembayaran masih menunggu verifikasi.
+
+                Pesanan tidak dibatalkan otomatis.
+
+            </p>
+
+            <a href="{{ route('admin.payments.index', [
+                        'search' => $booking->booking_code
+                    ]) }}"
+            class="btn btn-sm btn-outline-dark">
+
+                Periksa Pembayaran
+
+            </a>
+
+        </div>
+
+    @endif
+
     <div class="row g-4 booking-detail">
 
         <div class="col-lg-8">
@@ -232,6 +295,17 @@
                 </h3>
 
             </div>
+
+            @include('admin.bookings.handover')
+
+            @if(in_array($booking->status, ['ongoing', 'completed'], true))
+                <section class="admin-panel mt-3">
+                    <h2 class="h5">Pengembalian kendaraan</h2>
+                    <a class="btn btn-dark w-100" href="{{ route('admin.returns.show', $booking) }}">
+                        {{ $booking->status === 'ongoing' ? 'Proses pengembalian' : 'Lihat pengembalian' }}
+                    </a>
+                </section>
+            @endif
 
             <!-- Verifikasi Administrator -->
 

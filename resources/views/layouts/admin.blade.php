@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -23,6 +22,10 @@
     <link href="{{ asset('assets/css/admin.css') }}"
           rel="stylesheet">
 
+    <link href="{{ asset('assets/css/handover.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/returns.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/reports.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/admin-workflow.css') }}" rel="stylesheet">
     @stack('styles')
 </head>
 
@@ -78,22 +81,38 @@
 
             </a>
 
-            <a class="sidebar-link disabled-link">
+            <a href="{{ route('admin.payments.index') }}"
+            class="sidebar-link
+                    {{ request()->routeIs('admin.payments.*')
+                        ? 'active'
+                        : '' }}">
+
                 <i class="bi bi-wallet2"></i>
+
                 <span>Pembayaran</span>
+
             </a>
 
-            <a class="sidebar-link disabled-link">
+            <a href="{{ route('admin.handovers.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.handovers.*') ? 'active' : '' }}">
+                <i class="bi bi-key"></i>
+                <span>Serah Terima</span>
+            </a>
+
+            <a href="{{ route('admin.customers.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.customers.*') ? 'active' : '' }}">
                 <i class="bi bi-people"></i>
                 <span>Pelanggan</span>
             </a>
 
-            <a class="sidebar-link disabled-link">
+            <a href="{{ route('admin.returns.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.returns.*') ? 'active' : '' }}">
                 <i class="bi bi-arrow-return-left"></i>
                 <span>Pengembalian</span>
             </a>
 
-            <a class="sidebar-link disabled-link">
+            <a href="{{ route('admin.reports.index') }}"
+               class="sidebar-link {{ request()->routeIs('admin.reports.*') ? 'active' : '' }}">
                 <i class="bi bi-bar-chart"></i>
                 <span>Laporan</span>
             </a>
@@ -155,7 +174,7 @@
 
         </header>
 
-        <main class="admin-content">
+        <main class="admin-content{{ request()->routeIs('admin.payments.*', 'admin.handovers.*', 'admin.customers.*', 'admin.returns.*', 'admin.reports.*') ? ' admin-workflow' : '' }}">
 
             @if(session('success'))
                 <div class="alert alert-success">

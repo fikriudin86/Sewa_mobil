@@ -12,6 +12,11 @@ use App\Http\Controllers\Customer\BookingController;
 use App\Http\Controllers\Customer\PaymentController;
 use App\Http\Middleware\CustomerMiddleware;
 use App\Http\Controllers\Admin\BookingController as AdminBookingController;
+use App\Http\Controllers\Admin\PaymentController as AdminPaymentController;
+use App\Http\Controllers\Admin\HandoverController;
+use App\Http\Controllers\Admin\ReturnController;
+use App\Http\Controllers\Admin\ReportController;
+use App\Http\Controllers\Admin\CustomerController;
 
 // Beranda pelanggan
 
@@ -125,6 +130,47 @@ Route::middleware(['auth', AdminMiddleware::class])
             DashboardController::class,
             'index'
         ])->name('dashboard');
+
+        // Laporan dan pelanggan (tahap 17)
+        Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+        Route::get('/reports/print', [ReportController::class, 'print'])->name('reports.print');
+        Route::get('/reports/export', [ReportController::class, 'export'])
+            ->middleware('throttle:15,1')->name('reports.export');
+        Route::get('/customers', [CustomerController::class, 'index'])->name('customers.index');
+
+        // Pengelolaan pembayaran administrator
+        Route::get('/payments', [
+            AdminPaymentController::class,
+            'index'
+        ])->name('payments.index');
+
+        // Detail pembayaran administrator
+        Route::get('/payments/{payment}', [
+            AdminPaymentController::class,
+            'show'
+        ])->name('payments.show');
+
+        // Preview bukti pembayaran
+        Route::get('/payments/{payment}/proof', [AdminPaymentController::class, 'proof'])
+            ->name('payments.proof');
+
+        // Verifikasi pembayaran
+        Route::patch('/payments/{payment}/verify', [AdminPaymentController::class, 'verify'])
+            ->name('payments.verify');
+
+        // Penolakan pembayaran
+        Route::patch('/payments/{payment}/reject', [AdminPaymentController::class, 'reject'])
+            ->name('payments.reject');
+
+        // Serah terima kendaraan (tahap 15)
+        Route::get('/handovers', [HandoverController::class, 'index'])->name('handovers.index');
+        Route::patch('/handovers/{booking}', [HandoverController::class, 'store'])->name('handovers.store');
+
+        // Pengembalian dan denda (tahap 16)
+        Route::get('/returns', [ReturnController::class, 'index'])->name('returns.index');
+        Route::get('/returns/{booking}', [ReturnController::class, 'show'])->name('returns.show');
+        Route::patch('/returns/{booking}', [ReturnController::class, 'store'])->name('returns.store');
+        Route::patch('/returns/{booking}/settle', [ReturnController::class, 'settle'])->name('returns.settle');
 
         // CRUD Kendaraan
 

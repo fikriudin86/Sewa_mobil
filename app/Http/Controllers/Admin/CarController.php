@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 
 class CarController extends Controller
 {
@@ -64,6 +65,12 @@ class CarController extends Controller
     {
         $validated = $this->validateCar($request);
 
+        if ($validated['status'] === 'rented') {
+            throw ValidationException::withMessages([
+                'status' => 'Status disewa hanya diatur melalui serah terima.',
+            ]);
+        }
+
         if ($request->hasFile('image')) {
             $validated['image'] = $request
                 ->file('image')
@@ -115,7 +122,28 @@ class CarController extends Controller
         }
 
         try {
-            $car->update($validated);
+            DB::transaction(function () use ($car, $validated, &$oldImage) {
+                $locked = Car::query()->whereKey($car->id)
+                    ->lockForUpdate()->firstOrFail();
+
+                $ongoing = $locked->bookings()->where('status', 'ongoing')->exists();
+
+                if ($ongoing && $validated['status'] !== 'rented') {
+                    throw ValidationException::withMessages([
+                        'status' => 'Kendaraan sedang disewa. Gunakan alur pengembalian.',
+                    ]);
+                }
+
+                if (!$ongoing && $validated['status'] === 'rented'
+                    && $locked->status !== 'rented') {
+                    throw ValidationException::withMessages([
+                        'status' => 'Status disewa hanya diatur melalui serah terima.',
+                    ]);
+                }
+
+                $oldImage = $locked->image;
+                $locked->update($validated);
+            }, 3);
         } catch (\Throwable $e) {
             if ($newImage) {
                 Storage::disk('public')->delete($newImage);

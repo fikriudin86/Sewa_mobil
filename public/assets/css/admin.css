@@ -679,3 +679,556 @@ a {
     height: auto;
     min-height: 0;
 }
+
+/* ========================================
+   ADMIN PAYMENT PAGE
+======================================== */
+
+.payment-admin-page {
+    --payment-primary: #A83D1D;
+    --payment-primary-hover: #873016;
+    --payment-dark: #33231B;
+    --payment-surface: #FFFCF6;
+    --payment-border: #E4D9CB;
+    --payment-muted: #827267;
+    --payment-success: #425B32;
+
+    min-width: 0;
+}
+
+.payment-admin-page .page-title {
+    color: var(--payment-dark);
+    font-weight: 800;
+}
+
+.payment-admin-page .admin-panel {
+    min-width: 0;
+    border-radius: 16px;
+}
+
+.payment-admin-page .panel-title {
+    font-weight: 700;
+}
+
+.payment-stat-card {
+    transition: box-shadow 0.2s ease;
+}
+
+.payment-stat-card:hover {
+    box-shadow: 0 5px 16px rgba(51, 35, 27, 0.08);
+}
+
+.payment-stat-card .stat-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.payment-stat-card .stat-value {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Total pembayaran */
+
+.payment-stat-0 .stat-icon {
+    background: #F0DCC7;
+    color: #A83D1D;
+}
+
+/* Menunggu verifikasi */
+
+.payment-stat-1 .stat-icon {
+    background: #FEF3C7;
+    color: #92400E;
+}
+
+/* Terverifikasi */
+
+.payment-stat-2 .stat-icon {
+    background: #E3EAD5;
+    color: #425B32;
+}
+
+/* Ditolak */
+
+.payment-stat-3 .stat-icon {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+/* ========================================
+   PAYMENT TABLE AND FILTER
+======================================== */
+
+.payment-table {
+    margin-bottom: 0;
+    min-width: 850px;
+    font-size: 13px;
+}
+
+.payment-table thead th {
+    background-color: #F6F2E9;
+    color: var(--payment-dark);
+    font-weight: 700;
+    font-size: 12px;
+    padding: 15px 12px;
+    white-space: nowrap;
+    border-bottom: 1px solid var(--payment-border);
+}
+
+.payment-table tbody td {
+    padding: 16px 12px;
+    vertical-align: middle;
+    border-color: var(--payment-border);
+}
+
+.payment-table tbody tr:hover td {
+    background-color: #F9F4EC;
+}
+
+.payment-table tbody td:nth-child(5) {
+    color: var(--payment-success);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+.payment-table tbody td:last-child {
+    white-space: nowrap;
+}
+
+.payment-admin-page .table-responsive {
+    border: 1px solid var(--payment-border);
+    border-radius: 12px;
+    overflow-x: auto;
+}
+
+.payment-admin-index .form-control,
+.payment-admin-index .form-select {
+    min-height: 42px;
+    border-radius: 10px;
+    border-color: var(--payment-border);
+}
+
+.payment-admin-index .form-control:focus,
+.payment-admin-index .form-select:focus {
+    border-color: var(--payment-primary);
+    box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.12);
+}
+
+/* ========================================
+   PAYMENT STATUS BADGE
+======================================== */
+
+.payment-admin-page .badge {
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+/* Pending */
+
+.payment-admin-page .badge.text-bg-warning {
+    background-color: #FEF3C7 !important;
+    color: #92400E !important;
+}
+
+/* Verified */
+
+.payment-admin-page .badge.text-bg-success {
+    background-color: #E3EAD5 !important;
+    color: #425B32 !important;
+}
+
+/* Rejected */
+
+.payment-admin-page .badge.text-bg-danger {
+    background-color: #FEE2E2 !important;
+    color: #991B1B !important;
+}
+
+/* Simulasi / status lainnya */
+
+.payment-admin-page .badge.text-bg-secondary {
+    background-color: #EDE7DF !important;
+    color: #605247 !important;
+}
+
+/* ========================================
+   PAYMENT DETAIL BUTTON
+======================================== */
+
+.payment-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background-color: transparent;
+    color: var(--payment-primary);
+    border: 1px solid var(--payment-primary);
+
+    padding: 9px 14px;
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.payment-detail-button:hover {
+    background-color: var(--payment-primary);
+    border-color: var(--payment-primary);
+    color: #FFFFFF;
+}
+
+.payment-detail-button:focus-visible {
+    outline: 3px solid rgba(168, 61, 29, 0.3);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   PAYMENT DETAIL INFORMATION
+======================================== */
+
+.payment-admin-detail .admin-panel {
+    overflow-wrap: anywhere;
+}
+
+.payment-admin-detail .admin-panel small {
+    font-size: 12px;
+}
+
+.payment-admin-detail .admin-panel .fw-semibold {
+    font-size: 14px;
+    color: var(--payment-dark);
+}
+
+.payment-amount {
+    color: var(--payment-success);
+    font-size: clamp(24px, 3vw, 32px);
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+
+.payment-notes {
+    padding: 12px 14px;
+    background-color: #F6F2E9;
+    color: var(--payment-muted);
+    border-radius: 10px;
+    font-size: 13px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   PRIVATE PAYMENT PROOF PREVIEW
+======================================== */
+
+.payment-proof-frame {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-height: 240px;
+    padding: 16px;
+
+    background-color: #F6F2E9;
+
+    border: 1px solid var(--payment-border);
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.payment-proof-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 450px;
+
+    object-fit: contain;
+
+    border-radius: 8px;
+}
+
+.payment-admin-detail .alert {
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.payment-admin-detail .alert-warning {
+    background-color: #FFF7DE;
+    color: #88651D;
+    border-color: #EAD8A5;
+}
+
+.payment-admin-detail .alert-success {
+    background-color: #E3EAD5;
+    color: #425B32;
+    border-color: #CDD8B9;
+}
+
+.payment-admin-detail .alert-danger {
+    background-color: #FEF2F2;
+    color: #991B1B;
+    border-color: #FECACA;
+}
+
+/* ========================================
+   RESPONSIVE ADMIN PAYMENT
+======================================== */
+
+@media (max-width: 991.98px) {
+
+    .payment-admin-page .admin-panel {
+        padding: 18px;
+    }
+
+    .payment-proof-image {
+        max-height: 400px;
+    }
+
+}
+
+@media (max-width: 575.98px) {
+
+    .payment-admin-page .page-title {
+        font-size: 24px;
+    }
+
+    .payment-admin-page .admin-panel {
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .payment-stat-card {
+        padding: 14px;
+    }
+
+    .payment-stat-card .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 18px;
+    }
+
+    .payment-stat-card .stat-label {
+        font-size: 11px;
+    }
+
+    .payment-stat-card .stat-value {
+        font-size: 24px;
+    }
+
+    .payment-table thead th,
+    .payment-table tbody td {
+        padding: 12px 10px;
+    }
+
+    .payment-proof-frame {
+        min-height: 180px;
+        padding: 10px;
+    }
+
+    .payment-proof-image {
+        max-height: 320px;
+    }
+
+    .payment-admin-detail .panel-title {
+        font-size: 16px;
+    }
+
+    .payment-admin-detail .admin-panel .fw-semibold {
+        font-size: 13px;
+    }
+
+}
+/* =========================================
+   PAYMENT REVIEW ADMINISTRATOR
+========================================= */
+
+.payment-review-actions {
+    margin-top: 20px;
+}
+
+.payment-review-actions h5 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #33231b;
+}
+
+/* Verification Button */
+
+.btn-payment-verify {
+    background-color: #425b32;
+    border: 1px solid #425b32;
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-payment-verify:hover {
+    background-color: #354a28;
+    border-color: #354a28;
+    color: #ffffff;
+}
+
+/* Rejection Button */
+
+.btn-payment-reject {
+    background-color: #fff6f3;
+    border: 1px solid #b44432;
+    color: #b44432;
+    border-radius: 10px;
+    padding: 11px 18px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.btn-payment-reject:hover {
+    background-color: #b44432;
+    border-color: #b44432;
+    color: #ffffff;
+}
+
+.btn-payment-verify:disabled,
+.btn-payment-reject:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+/* Modal */
+
+.payment-review-modal .modal-content {
+    background-color: #fffcf6;
+    border: 1px solid #e4d9cb;
+    border-radius: 20px;
+    box-shadow: 0 16px 45px rgba(51, 35, 27, 0.14);
+}
+
+.payment-review-modal .modal-header {
+    padding: 22px 24px 10px;
+}
+
+.payment-review-modal .modal-body {
+    padding: 16px 24px;
+}
+
+.payment-review-modal .modal-footer {
+    padding: 15px 24px 22px;
+}
+
+.payment-review-modal .modal-title {
+    color: #33231b;
+    font-weight: 700;
+}
+
+/* Modal Icon */
+
+.review-modal-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+}
+
+.review-modal-icon.verify-icon {
+    background-color: #e3ead5;
+    color: #425b32;
+}
+
+.review-modal-icon.reject-icon {
+    background-color: #fbe4df;
+    color: #b44432;
+}
+
+/* Payment Summary */
+
+.review-summary {
+    background-color: #f6f2e9;
+    border: 1px solid #e4d9cb;
+    padding: 16px;
+    border-radius: 12px;
+    font-size: 14px;
+}
+
+.review-summary strong {
+    color: #33231b;
+    overflow-wrap: anywhere;
+    text-align: right;
+}
+
+/* Rejection Reason */
+
+.payment-review-modal textarea {
+    background-color: #ffffff;
+    border: 1px solid #e4d9cb;
+    border-radius: 10px;
+    resize: vertical;
+}
+
+.payment-review-modal textarea:focus {
+    border-color: #a83d1d;
+    box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.1);
+}
+
+/* Review Information */
+
+.payment-review-information {
+    background-color: #f6f2e9;
+    border: 1px solid #e4d9cb;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.payment-review-information .rejection-reason {
+    background-color: #fff6f3;
+    border-left: 3px solid #b44432;
+    color: #90382a;
+    border-radius: 6px;
+    padding: 12px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+/* Responsive */
+
+@media (max-width: 576px) {
+
+    .payment-review-modal .modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .payment-review-modal .modal-footer form,
+    .payment-review-modal .modal-footer .btn {
+        width: 100%;
+    }
+
+    .review-summary {
+        font-size: 13px;
+    }
+}

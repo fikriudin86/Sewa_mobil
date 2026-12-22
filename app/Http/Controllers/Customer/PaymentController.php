@@ -89,8 +89,8 @@ class PaymentController extends Controller
 
         // 3. Validasi file melalui Laravel
         $validated = $request->validate([
-
             'payment_proof' => [
+                'bail',
                 'required',
                 'file',
                 'image',
@@ -98,27 +98,14 @@ class PaymentController extends Controller
                 'extensions:jpg,jpeg,png,webp',
                 'max:2048',
             ],
-
         ], [
-
-            'payment_proof.required' =>
-                'Bukti pembayaran wajib diunggah.',
-
-            'payment_proof.file' =>
-                'Bukti pembayaran harus berupa file.',
-
-            'payment_proof.image' =>
-                'Bukti pembayaran harus berupa gambar yang valid.',
-
-            'payment_proof.mimes' =>
-                'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
-
-            'payment_proof.extensions' =>
-                'Ekstensi file tidak diperbolehkan.',
-
-            'payment_proof.max' =>
-                'Ukuran bukti pembayaran maksimal 2 MB.',
-
+            'payment_proof.required' => 'Bukti pembayaran wajib diunggah.',
+            'payment_proof.file' => 'Bukti pembayaran harus berupa file.',
+            'payment_proof.image' => 'Bukti pembayaran harus berupa gambar yang valid.',
+            'payment_proof.mimes' => 'Format gambar harus JPG, JPEG, PNG, atau WEBP.',
+            'payment_proof.extensions' => 'Ekstensi file tidak diperbolehkan.',
+            'payment_proof.max' => 'Ukuran bukti pembayaran maksimal 2 MB.',
+            'payment_proof.uploaded' => 'Bukti pembayaran gagal diunggah. Periksa batas upload server.',
         ]);
 
         // Menyimpan lokasi file untuk penanganan kegagalan
@@ -249,6 +236,8 @@ class PaymentController extends Controller
                     'notes' =>
                         'SIMULASI: Bukti pembayaran untuk pengujian lokal.',
 
+                    'is_simulation' => true,
+
                 ]);
 
                 // 10. Memperbarui status pesanan
@@ -305,6 +294,7 @@ class PaymentController extends Controller
                 'Bukti pembayaran berhasil dikirim. '
                 . 'Silakan menunggu verifikasi administrator.'
             );
+            
     }
 
 }

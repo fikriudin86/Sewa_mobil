@@ -65,6 +65,105 @@
     </div>
 
     @include('customer.partials.payment-alerts')
+
+    @if($booking->status === 'cancelled')
+
+        <div class="booking-cancellation-notice">
+
+            <div class="cancellation-icon">
+                <i class="bi bi-calendar-x"></i>
+            </div>
+
+            <div class="cancellation-content">
+
+                <h5>Pesanan Dibatalkan</h5>
+
+                <p class="mb-2">
+                    {{ $booking->cancellation_reason
+                        ?? 'Pesanan ini telah dibatalkan.' }}
+                </p>
+
+                @if($booking->cancelled_at)
+
+                    <small>
+                        Waktu pembatalan:
+                        {{ $booking->cancelled_at->format('d/m/Y H:i') }}
+                    </small>
+
+                @endif
+
+                <div class="mt-3">
+
+                    <a href="{{ route('cars.index') }}"
+                    class="btn btn-sm btn-outline-custom">
+
+                        <i class="bi bi-car-front me-1"></i>
+
+                        Cari Mobil Kembali
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    @endif
+    
+    @if($booking->latestPayment?->is_simulation)
+
+        <div class="alert alert-warning">
+
+            <i class="bi bi-info-circle me-2"></i>
+
+            Pembayaran ini merupakan simulasi
+            untuk pengujian sistem.
+
+        </div>
+
+    @endif
+
+    @if($booking->latestPayment?->status === 'rejected')
+        <div class="booking-rejected-notice">
+            <div class="fw-semibold mb-1">
+                <i class="bi bi-exclamation-circle me-1"></i>
+                Bukti Pembayaran Ditolak
+            </div>
+            <div>
+                Alasan: {{ $booking->latestPayment->rejection_reason ?? 'Silakan hubungi administrator.' }}
+            </div>
+            @if($canPay)
+                <div class="mt-2">Silakan unggah ulang bukti pembayaran sebelum batas waktu berakhir.</div>
+            @else
+                <div class="mt-2">Pengiriman ulang tidak tersedia. Silakan hubungi administrator.</div>
+            @endif
+        </div>
+    @endif
+
+    @if($booking->status === 'paid')
+        <div class="alert alert-info">
+            <strong><i class="bi bi-key me-2"></i>Menunggu Pengambilan Kendaraan</strong>
+            <p class="mb-0 mt-2">Jadwal pengambilan: {{ $booking->start_date->format('d/m/Y H:i') }}.
+                Lokasi: {{ $booking->pickup_location }}.
+                @if($booking->end_date->lte(now()))
+                    Jadwal sewa sudah berakhir; hubungi administrator.
+                @endif
+            </p>
+        </div>
+    @elseif($booking->picked_up_at)
+        <div class="alert alert-success">
+            <strong><i class="bi bi-check-circle me-2"></i>Kendaraan Telah Diserahterimakan</strong>
+            <p class="mb-1 mt-2">Waktu pengambilan: {{ $booking->picked_up_at->format('d/m/Y H:i') }}</p>
+            <p class="mb-1">Jadwal pengembalian: {{ $booking->end_date->format('d/m/Y H:i') }}</p>
+            @if($booking->handover_notes)
+                <div class="text-break">Catatan: {{ $booking->handover_notes }}</div>
+            @endif
+        </div>
+    @endif
+
+    @include('customer.bookings.return-info')
+
     <div class="row g-4">
 
         <div class="col-lg-8">
@@ -673,9 +772,6 @@
                 
                 <!-- Informasi pembayaran -->
 
-
-                <!-- Informasi pembayaran -->
-
                 @if($canPay)
 
                     <div class="payment-notice payment-notice-warning">
@@ -710,7 +806,9 @@
 
                         <i class="bi bi-wallet2 me-2"></i>
 
-                        Lanjutkan Pembayaran
+                        {{ $booking->latestPayment?->status === 'rejected'
+                            ? 'Upload Ulang Bukti Pembayaran'
+                            : 'Lanjutkan Pembayaran' }}
 
                         <i class="bi bi-arrow-right ms-2"></i>
 

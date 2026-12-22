@@ -363,6 +363,54 @@
 
                     </div>
 
+                    @if($booking->latestPayment?->is_simulation)
+                        <div class="mt-3">
+                            <span class="badge text-bg-warning">Pembayaran Simulasi</span>
+                        </div>
+                    @endif
+
+                    @if($booking->latestPayment?->status === 'rejected')
+                        <div class="booking-rejected-notice">
+                            <div class="fw-semibold mb-1">
+                                <i class="bi bi-exclamation-circle me-1"></i>
+                                Bukti Pembayaran Ditolak
+                            </div>
+                            <div>{{ $booking->latestPayment->rejection_reason ?? 'Silakan hubungi administrator.' }}</div>
+                            @if($booking->status === 'approved'
+                                && $booking->payment_deadline?->isFuture()
+                                && $booking->start_date->isFuture())
+                                <div class="mt-2">Buka detail pesanan untuk mengunggah ulang bukti pembayaran.</div>
+                            @endif
+                        </div>
+                    @endif
+
+                    @if($booking->status === 'cancelled')
+
+                        <div class="booking-cancellation-notice mt-3">
+
+                            <div class="cancellation-icon">
+                                <i class="bi bi-calendar-x"></i>
+                            </div>
+
+                            <div class="cancellation-content">
+
+                                <h5>Pesanan Dibatalkan</h5>
+
+                                <p class="mb-0">
+
+                                    {{ $booking->cancellation_reason
+                                        ?? 'Pesanan ini sudah tidak aktif.' }}
+
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    @endif
+
+                    @include('customer.bookings.return-info')
+
                     <!-- Tombol detail pesanan -->
                     <a href="{{ route('bookings.show', $booking) }}"
                     class="btn btn-outline-custom w-100 mt-3">

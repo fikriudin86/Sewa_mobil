@@ -16,16 +16,36 @@ class Payment extends Model
         'paid_at',
         'verified_at',
         'notes',
+        'reviewed_by',
+        'reviewed_at',
+        'rejection_reason',
+        'is_simulation',
     ];
 
-    protected $casts = [
-        'amount' => 'decimal:2',
-        'paid_at' => 'datetime',
-        'verified_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'amount' => 'decimal:2',
+            'paid_at' => 'datetime',
+            'verified_at' => 'datetime',
+            'reviewed_at' => 'datetime',
+            'is_simulation' => 'boolean',
+        ];
+    }
 
     public function booking(): BelongsTo
     {
-        return $this->belongsTo(Booking::class);
+        return $this->belongsTo(
+            Booking::class,
+            'booking_id'
+        );
+    }
+
+    public function reviewer(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'reviewed_by'
+        );
     }
 }

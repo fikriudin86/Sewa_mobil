@@ -46,7 +46,7 @@ class CarSeeder extends Seeder
                 'price_per_day' => 425000,
                 'image' => null,
                 'description' => 'SUV modern untuk berbagai kebutuhan perjalanan.',
-                'status' => 'rented',
+                'status' => 'available',
             ],
             [
                 'category_id' => $suv->id,

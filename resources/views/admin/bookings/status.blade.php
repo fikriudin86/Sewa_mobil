@@ -5,7 +5,7 @@
         'pending' => ['Menunggu Persetujuan', 'warning'],
         'approved' => ['Disetujui', 'success'],
         'rejected' => ['Ditolak', 'danger'],
-        'waiting_payment' => ['Menunggu Pembayaran', 'warning'],
+        'waiting_payment' => ['Menunggu Verifikasi', 'warning'],
         'paid' => ['Sudah Dibayar', 'success'],
         'ongoing' => ['Sedang Disewa', 'primary'],
         'completed' => ['Selesai', 'success'],

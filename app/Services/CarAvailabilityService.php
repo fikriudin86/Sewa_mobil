@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Models\Car;
 use Illuminate\Database\Eloquent\Builder;
 use Carbon\Carbon;
+use Illuminate\Validation\ValidationException;
 
 class CarAvailabilityService
 {
@@ -94,6 +95,16 @@ class CarAvailabilityService
             '',
             $car->price_per_day
         );
+
+        // DECIMAL(12,2) hanya menampung 12 digit termasuk dua digit desimal.
+        $limit = 999999999999;
+        if ($duration < 1 || $duration > 4294967295
+            || $priceInCents < 1 || $priceInCents > $limit
+            || $duration > intdiv($limit, $priceInCents)) {
+            throw ValidationException::withMessages([
+                'end_date' => 'Total harga atau durasi melebihi batas penyimpanan. Perpendek jadwal sewa.',
+            ]);
+        }
 
         $totalInCents = $priceInCents * $duration;
 

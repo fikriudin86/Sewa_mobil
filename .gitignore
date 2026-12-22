@@ -22,3 +22,18 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Private runtime data and local backups (never commit)
+.env.*
+!.env.example
+/storage/app/private/**
+!/storage/app/private/.gitignore
+/storage/app/public/**
+!/storage/app/public/.gitignore
+/storage/framework/testing/
+/database/*.sqlite*
+*.sql
+*.sql.gz
+*.zip
+/backups/
+/reports-export/

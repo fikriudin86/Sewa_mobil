@@ -17,7 +17,7 @@ class BookingController extends Controller
 {
     public function index(Request $request)
     {
-        $bookings = Booking::with(['car.category'])
+        $bookings = Booking::with(['car.category', 'latestPayment', 'carReturn'])
             ->where('user_id', $request->user()->id)
             ->latest()
             ->paginate(6);
@@ -47,7 +47,11 @@ class BookingController extends Controller
             'Anda tidak memiliki akses ke pesanan ini.'
         );
 
-        $booking->load(['car.category']);
+       $booking->load([
+            'car.category',
+            'latestPayment',
+            'carReturn',
+        ]);
 
         return view('customer.bookings.show', compact(
             'booking'

@@ -1,0 +1,5 @@
+# Local XAMPP workflow: use php artisan serve (document root public/).
+# Prevent direct Apache access to the entire project under htdocs.
+# If configuring a production virtual host, use public/ as the only document
+# root, outside any broader public htdocs mapping; configure access separately.
+Require all denied

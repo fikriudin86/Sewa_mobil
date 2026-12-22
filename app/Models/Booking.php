@@ -23,6 +23,13 @@ class Booking extends Model
         'approved_at',
         'payment_deadline',
         'admin_notes',
+
+        // Informasi pembatalan
+        'cancelled_at',
+        'cancellation_reason',
+        'picked_up_at',
+        'handed_over_by',
+        'handover_notes',
     ];
 
     protected $casts = [
@@ -30,6 +37,8 @@ class Booking extends Model
         'end_date' => 'datetime',
         'approved_at' => 'datetime',
         'payment_deadline' => 'datetime',
+        'cancelled_at' => 'datetime',
+        'picked_up_at' => 'datetime',
         'duration' => 'integer',
         'price_per_day' => 'decimal:2',
         'total_price' => 'decimal:2',
@@ -48,6 +57,17 @@ class Booking extends Model
     public function payments(): HasMany
     {
         return $this->hasMany(Payment::class);
+    }
+
+    public function latestPayment(): HasOne
+    {
+        return $this->hasOne(Payment::class)
+            ->latestOfMany();
+    }
+
+    public function handedOverBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'handed_over_by');
     }
 
     public function carReturn(): HasOne
