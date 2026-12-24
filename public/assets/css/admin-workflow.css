@@ -6,9 +6,9 @@
 @media screen {
     .admin-workflow {
         --workflow-muted: #716257;
-        --workflow-line: #e4d9cb;
+        --workflow-line: #dce2e7;
         --workflow-light: #f6f1e8;
-        --workflow-white: #fffcf7;
+        --workflow-white: #ffffff;
         min-width: 0;
     }
 
@@ -146,15 +146,15 @@
     .admin-workflow :is(.btn-outline-dark, .btn-outline-secondary) {
         --bs-btn-color: #694530;
         --bs-btn-border-color: #c8ad96;
-        --bs-btn-hover-bg: #f0dcc7;
+        --bs-btn-hover-bg: #eaf1ff;
         --bs-btn-hover-color: #38251b;
         --bs-btn-hover-border-color: #a87959;
-        --bs-btn-active-bg: #f0dcc7;
+        --bs-btn-active-bg: #eaf1ff;
         --bs-btn-active-color: #38251b;
         --bs-btn-active-border-color: #a87959;
     }
     .admin-workflow :is(.btn, a, input, select, textarea):focus-visible {
-        outline: 2px solid #a83d1d;
+        outline: 2px solid #2563eb;
         outline-offset: 3px;
     }
     .admin-workflow .btn:disabled,
@@ -220,7 +220,7 @@
         white-space: normal;
         text-align: center;
     }
-    .admin-workflow .badge.text-bg-success { background: #e3ead5 !important; color: #3b542e !important; }
+    .admin-workflow .badge.text-bg-success { background: #e4f5f2 !important; color: #3b542e !important; }
     .admin-workflow .badge.text-bg-warning { background: #fef3c7 !important; color: #92400e !important; }
     .admin-workflow .badge.text-bg-danger { background: #fee2e2 !important; color: #991b1b !important; }
     .admin-workflow .badge.text-bg-secondary { background: #ede7df !important; color: #605247 !important; }
@@ -268,7 +268,7 @@
         color: #79551a;
         border-color: #ead8a5;
     }
-    .admin-workflow .report-page > .alert-light { background: #fffcf7; color: #69584b; }
+    .admin-workflow .report-page > .alert-light { background: #ffffff; color: #69584b; }
 }
 
 @media screen and (min-width: 768px) and (max-width: 1199.98px) {

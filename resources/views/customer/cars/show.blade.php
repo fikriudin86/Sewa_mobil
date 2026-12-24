@@ -96,7 +96,7 @@
                 <small>Transmisi</small>
 
                 <strong>
-                    {{ ucfirst($car->transmission) }}
+                    {{ $car->transmission === 'automatic' ? 'Matic' : 'Manual' }}
                 </strong>
 
             </div>

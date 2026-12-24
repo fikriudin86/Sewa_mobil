@@ -53,7 +53,7 @@
 
                 <i class="bi bi-gear"></i>
 
-                {{ ucfirst($car->transmission) }}
+                {{ $car->transmission === 'automatic' ? 'Matic' : 'Manual' }}
 
             </span>
 

@@ -1,31 +1,16 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
+    @include('partials.app-head')
     <meta name="csrf-token" content="{{ csrf_token() }}">
-
-    <title>@yield('title', 'Dashboard') - Admin Sewa Mobil</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-          rel="stylesheet">
-
-    <link href="{{ asset('assets/css/admin.css') }}"
-          rel="stylesheet">
-
-    <link href="{{ asset('assets/css/handover.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/returns.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/reports.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/css/admin-workflow.css') }}" rel="stylesheet">
+    <title>@yield('title', 'Dashboard') - Admin Laju</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/admin.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/handover.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/returns.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/reports.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/admin-workflow.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/laju.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/laju-extra.css') }}">
     @stack('styles')
 </head>
 
@@ -41,7 +26,7 @@
             </div>
 
             <div>
-                <strong>Sewa Mobil</strong>
+                <strong>laju.</strong>
                 <small>Administrator</small>
             </div>
 
@@ -193,8 +178,7 @@
          onclick="toggleSidebar()">
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
+    @include('partials.app-scripts')
 
     <script>
         function toggleSidebar() {
@@ -210,3 +194,4 @@
 
 </body>
 </html>
+

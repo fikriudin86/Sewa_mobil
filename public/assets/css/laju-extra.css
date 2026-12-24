@@ -1,0 +1,23 @@
+/* Catalog and workflow colors */
+:root{
+ --catalog-primary:#2563eb;--catalog-dark:#13283e;--catalog-bg:#f3f6fa;
+ --catalog-surface:#fff;--catalog-border:#dce2e7;--catalog-muted:#6a7a8b;--catalog-peach:#eaf1ff;
+}
+.laju-featured .catalog-image{aspect-ratio:2.15;object-fit:cover}
+.laju-featured .catalog-image-placeholder{aspect-ratio:2.15;background:#e1e8f0;color:#8ba8c2}
+.catalog-availability{background:#e4f5f2;color:#087f83}
+.catalog-heading h1,.catalog-car-name{color:#13283e}
+.admin-workflow{
+ --workflow-muted:#6a7a8b;--workflow-line:#dce2e7;--workflow-light:#f3f6fa;--workflow-white:#fff;
+}
+.welcome-banner{border-color:#c1d0df}
+@media(min-width:769px){
+ .laju-home .laju-search{display:flex;flex-direction:column;justify-content:center}
+}
+@media(max-width:480px){
+ .laju-period{grid-template-columns:1fr}
+ .laju-period>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ .laju-period label{margin:0}
+ .laju-period input{width:auto;max-width:65%}
+}
+

@@ -1,15 +1,15 @@
 
 :root {
-    --primary: #A83D1D;
-    --primary-hover: #873016;
-    --dark: #33231B;
-    --background: #F6F2E9;
-    --surface: #FFFCF6;
-    --peach: #F0DCC7;
-    --border: #E4D9CB;
-    --muted: #827267;
-    --success-bg: #E3EAD5;
-    --success-text: #425B32;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --dark: #13283e;
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --peach: #eaf1ff;
+    --border: #dce2e7;
+    --muted: #6a7a8b;
+    --success-bg: #e4f5f2;
+    --success-text: #087f83;
 }
 
 * {
@@ -124,7 +124,7 @@ a {
 }
 
 .hero-description {
-    color: #796252;
+    color: #6a7a8b;
     font-size: 14px;
     line-height: 1.8;
 }
@@ -304,7 +304,7 @@ a {
 }
 
 .nav-item-custom {
-    color: #E5D2BF;
+    color: #d2e0ed;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -361,13 +361,13 @@ a {
 ================================== */
 
 .catalog-page {
-    --catalog-primary: #A83D1D;
-    --catalog-dark: #33231B;
-    --catalog-bg: #F4F1E8;
-    --catalog-surface: #FFFCF7;
-    --catalog-border: #E4D9CB;
-    --catalog-muted: #8A7B70;
-    --catalog-peach: #F0DCC7;
+    --catalog-primary: #2563eb;
+    --catalog-dark: #13283e;
+    --catalog-bg: #f3f6fa;
+    --catalog-surface: #ffffff;
+    --catalog-border: #dce2e7;
+    --catalog-muted: #6a7a8b;
+    --catalog-peach: #eaf1ff;
 
     padding: 24px 18px 110px;
     color: var(--catalog-dark);
@@ -666,7 +666,7 @@ a {
 }
 
 .catalog-button:hover {
-    background: #8C3017;
+    background: #1d4ed8;
     color: white;
 }
 
@@ -716,10 +716,10 @@ a {
 }
 
 .catalog-pagination .pagination {
-    --bs-pagination-color: #A83D1D;
-    --bs-pagination-active-bg: #A83D1D;
-    --bs-pagination-active-border-color: #A83D1D;
-    --bs-pagination-hover-color: #8C3017;
+    --bs-pagination-color: #2563eb;
+    --bs-pagination-active-bg: #2563eb;
+    --bs-pagination-active-border-color: #2563eb;
+    --bs-pagination-hover-color: #1d4ed8;
 }
 
 /* CAR DETAIL */
@@ -785,7 +785,7 @@ a {
 
 .detail-status.unavailable {
     background: #FCE8DC;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .car-detail-spec-grid {
@@ -973,7 +973,7 @@ a {
 }
 
 .catalog-empty-home:hover {
-    color: #8C3017;
+    color: #1d4ed8;
     text-decoration: underline;
 }
 
@@ -1000,18 +1000,18 @@ a {
 
 .booking-panel {
     padding-top: 22px;
-    border-top: 1px solid #E4D9CB;
+    border-top: 1px solid #dce2e7;
 }
 
 .booking-heading {
     font-size: 20px;
     font-weight: 800;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 8px;
 }
 
 .booking-description {
-    color: #8A7B70;
+    color: #6a7a8b;
     font-size: 13px;
     line-height: 1.7;
     margin-bottom: 20px;
@@ -1021,33 +1021,33 @@ a {
     display: block;
     font-size: 12px;
     font-weight: 700;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 8px;
 }
 
 .booking-label i {
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-panel .form-control,
 .booking-panel .form-select {
     min-height: 48px;
-    background-color: #F4F1E8;
-    border: 1px solid #E4D9CB;
+    background-color: #f3f6fa;
+    border: 1px solid #dce2e7;
     border-radius: 10px;
-    color: #33231B;
+    color: #13283e;
     font-size: 13px;
 }
 
 .booking-panel .form-control:focus,
 .booking-panel .form-select:focus {
-    border-color: #A83D1D;
+    border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.10);
 }
 
 .booking-summary {
-    background: #F4F1E8;
-    border: 1px solid #E4D9CB;
+    background: #f3f6fa;
+    border: 1px solid #dce2e7;
     border-radius: 15px;
     padding: 20px;
     margin-top: 22px;
@@ -1056,7 +1056,7 @@ a {
 .booking-summary h3 {
     font-size: 16px;
     font-weight: 800;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 20px;
 }
 
@@ -1076,7 +1076,7 @@ a {
 .booking-total {
     font-size: 23px;
     font-weight: 800;
-    color: #A83D1D;
+    color: #2563eb;
     overflow-wrap: anywhere;
 }
 
@@ -1098,21 +1098,21 @@ a {
 .booking-error {
     background: #FBE5DF;
     border: 1px solid #EBC0B5;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .catalog-schedule-info {
-    background: #F0DCC7;
+    background: #eaf1ff;
     border-radius: 12px;
     padding: 15px;
     font-size: 12px;
     line-height: 1.8;
-    color: #33231B;
+    color: #13283e;
 }
 
 .catalog-schedule-info strong,
 .catalog-schedule-info a {
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 @media (max-width: 576px) {
@@ -1144,27 +1144,27 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #A83D1D;
+    color: #2563eb;
     font-size: 13px;
     font-weight: 700;
     text-decoration: none;
 }
 
 .booking-back:hover {
-    color: #8C3017;
+    color: #1d4ed8;
 }
 
 .booking-page-title {
     font-size: 30px;
     font-weight: 800;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 12px;
 }
 
 .booking-card-title {
     font-size: 17px;
     font-weight: 800;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 20px;
 }
 
@@ -1179,7 +1179,7 @@ a {
     height: 110px;
     flex-shrink: 0;
     border-radius: 14px;
-    background: #F0DCC7;
+    background: #eaf1ff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -1194,20 +1194,20 @@ a {
 
 .booking-car-image i {
     font-size: 40px;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-car-name {
     font-size: 20px;
     font-weight: 800;
-    color: #33231B;
+    color: #13283e;
     margin-bottom: 6px;
 }
 
 .booking-car-price {
     font-size: 14px;
     font-weight: 800;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-detail-row {
@@ -1215,7 +1215,7 @@ a {
     align-items: flex-start;
     gap: 14px;
     padding: 14px 0;
-    border-bottom: 1px solid #E4D9CB;
+    border-bottom: 1px solid #dce2e7;
 }
 
 .booking-detail-row:last-child {
@@ -1224,20 +1224,20 @@ a {
 }
 
 .booking-detail-row i {
-    color: #A83D1D;
+    color: #2563eb;
     font-size: 20px;
 }
 
 .booking-detail-row small {
     display: block;
-    color: #8A7B70;
+    color: #6a7a8b;
     font-size: 12px;
     margin-bottom: 5px;
 }
 
 .booking-detail-row strong {
     display: block;
-    color: #33231B;
+    color: #13283e;
     font-size: 14px;
     overflow-wrap: anywhere;
 }
@@ -1248,15 +1248,15 @@ a {
     gap: 12px;
     padding: 16px;
     border-radius: 12px;
-    background: #F0DCC7;
-    color: #33231B;
+    background: #eaf1ff;
+    color: #13283e;
     font-size: 13px;
     line-height: 1.8;
 }
 
 .booking-notice i {
     font-size: 18px;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-success-card {
@@ -1277,7 +1277,7 @@ a {
 }
 
 .booking-code-box {
-    background: #F4F1E8;
+    background: #f3f6fa;
     border: 1px dashed #CDB9A7;
     border-radius: 12px;
     padding: 20px 12px;
@@ -1286,14 +1286,14 @@ a {
 
 .booking-code-box small {
     display: block;
-    color: #8A7B70;
+    color: #6a7a8b;
     font-size: 12px;
     margin-bottom: 8px;
 }
 
 .booking-code-box strong {
     display: block;
-    color: #A83D1D;
+    color: #2563eb;
     font-size: 20px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -1314,20 +1314,20 @@ a {
 
 .booking-success-details {
     text-align: left;
-    background: #F4F1E8;
-    border: 1px solid #E4D9CB;
+    background: #f3f6fa;
+    border: 1px solid #dce2e7;
     border-radius: 14px;
     padding: 20px;
 }
 
 #continueBookingButton {
-    background: #A83D1D;
+    background: #2563eb;
     color: #FFFFFF;
     text-decoration: none;
 }
 
 #continueBookingButton:hover {
-    background: #8C3017;
+    background: #1d4ed8;
 }
 
 @media (max-width: 576px) {

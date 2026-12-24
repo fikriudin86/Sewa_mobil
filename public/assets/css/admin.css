@@ -1,13 +1,13 @@
 
 :root {
-    --primary: #A83D1D;
-    --primary-hover: #8C3017;
-    --dark: #33231B;
-    --background: #F4F1E8;
-    --surface: #FFFCF7;
-    --peach: #F0DCC7;
-    --border: #E4D9CB;
-    --muted: #8A7B70;
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --dark: #13283e;
+    --background: #f3f6fa;
+    --surface: #ffffff;
+    --peach: #eaf1ff;
+    --border: #dce2e7;
+    --muted: #6a7a8b;
     --success: #76916B;
     --sidebar-width: 250px;
 }
@@ -75,14 +75,14 @@ a {
 }
 
 .admin-brand small {
-    color: #C4AB98;
+    color: #bdd0e1;
     font-size: 11px;
 }
 
 .sidebar-label {
     font-size: 10px;
     letter-spacing: 1.5px;
-    color: #C4AB98;
+    color: #bdd0e1;
     font-weight: 700;
     margin: 0 12px 15px;
 }
@@ -569,7 +569,7 @@ a {
 
 .booking-badge-danger {
     background: #FBE5DF;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-badge-primary {
@@ -588,7 +588,7 @@ a {
     align-items: flex-start;
     gap: 15px;
     padding: 13px 0;
-    border-bottom: 1px solid #E4D9CB;
+    border-bottom: 1px solid #dce2e7;
     font-size: 13px;
 }
 
@@ -597,20 +597,20 @@ a {
 }
 
 .booking-info-row span {
-    color: #8A7B70;
+    color: #6a7a8b;
 }
 
 .booking-info-row strong {
     text-align: right;
     overflow-wrap: anywhere;
-    color: #33231B;
+    color: #13283e;
 }
 
 .booking-car-image {
     width: 120px;
     height: 90px;
     flex-shrink: 0;
-    background: #F0DCC7;
+    background: #eaf1ff;
     border-radius: 12px;
     display: flex;
     align-items: center;
@@ -626,13 +626,13 @@ a {
 
 .booking-car-image i {
     font-size: 40px;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .booking-total-price {
     font-size: 26px;
     font-weight: 800;
-    color: #A83D1D;
+    color: #2563eb;
 }
 
 .pagination {
@@ -640,13 +640,13 @@ a {
 }
 
 .pagination .page-link {
-    color: #A83D1D;
-    border-color: #E4D9CB;
+    color: #2563eb;
+    border-color: #dce2e7;
 }
 
 .pagination .page-item.active .page-link {
-    background: #A83D1D;
-    border-color: #A83D1D;
+    background: #2563eb;
+    border-color: #2563eb;
     color: #FFFFFF;
 }
 
@@ -685,13 +685,13 @@ a {
 ======================================== */
 
 .payment-admin-page {
-    --payment-primary: #A83D1D;
-    --payment-primary-hover: #873016;
-    --payment-dark: #33231B;
-    --payment-surface: #FFFCF6;
-    --payment-border: #E4D9CB;
-    --payment-muted: #827267;
-    --payment-success: #425B32;
+    --payment-primary: #2563eb;
+    --payment-primary-hover: #1d4ed8;
+    --payment-dark: #13283e;
+    --payment-surface: #ffffff;
+    --payment-border: #dce2e7;
+    --payment-muted: #6a7a8b;
+    --payment-success: #087f83;
 
     min-width: 0;
 }
@@ -736,8 +736,8 @@ a {
 /* Total pembayaran */
 
 .payment-stat-0 .stat-icon {
-    background: #F0DCC7;
-    color: #A83D1D;
+    background: #eaf1ff;
+    color: #2563eb;
 }
 
 /* Menunggu verifikasi */
@@ -750,8 +750,8 @@ a {
 /* Terverifikasi */
 
 .payment-stat-2 .stat-icon {
-    background: #E3EAD5;
-    color: #425B32;
+    background: #e4f5f2;
+    color: #087f83;
 }
 
 /* Ditolak */
@@ -772,7 +772,7 @@ a {
 }
 
 .payment-table thead th {
-    background-color: #F6F2E9;
+    background-color: #f3f6fa;
     color: var(--payment-dark);
     font-weight: 700;
     font-size: 12px;
@@ -843,8 +843,8 @@ a {
 /* Verified */
 
 .payment-admin-page .badge.text-bg-success {
-    background-color: #E3EAD5 !important;
-    color: #425B32 !important;
+    background-color: #e4f5f2 !important;
+    color: #087f83 !important;
 }
 
 /* Rejected */
@@ -924,7 +924,7 @@ a {
 
 .payment-notes {
     padding: 12px 14px;
-    background-color: #F6F2E9;
+    background-color: #f3f6fa;
     color: var(--payment-muted);
     border-radius: 10px;
     font-size: 13px;
@@ -946,7 +946,7 @@ a {
     min-height: 240px;
     padding: 16px;
 
-    background-color: #F6F2E9;
+    background-color: #f3f6fa;
 
     border: 1px solid var(--payment-border);
     border-radius: 12px;
@@ -980,8 +980,8 @@ a {
 }
 
 .payment-admin-detail .alert-success {
-    background-color: #E3EAD5;
-    color: #425B32;
+    background-color: #e4f5f2;
+    color: #087f83;
     border-color: #CDD8B9;
 }
 
@@ -1070,14 +1070,14 @@ a {
 .payment-review-actions h5 {
     font-size: 16px;
     font-weight: 700;
-    color: #33231b;
+    color: #13283e;
 }
 
 /* Verification Button */
 
 .btn-payment-verify {
-    background-color: #425b32;
-    border: 1px solid #425b32;
+    background-color: #087f83;
+    border: 1px solid #087f83;
     color: #ffffff;
     border-radius: 10px;
     padding: 11px 18px;
@@ -1118,8 +1118,8 @@ a {
 /* Modal */
 
 .payment-review-modal .modal-content {
-    background-color: #fffcf6;
-    border: 1px solid #e4d9cb;
+    background-color: #ffffff;
+    border: 1px solid #dce2e7;
     border-radius: 20px;
     box-shadow: 0 16px 45px rgba(51, 35, 27, 0.14);
 }
@@ -1137,7 +1137,7 @@ a {
 }
 
 .payment-review-modal .modal-title {
-    color: #33231b;
+    color: #13283e;
     font-weight: 700;
 }
 
@@ -1155,8 +1155,8 @@ a {
 }
 
 .review-modal-icon.verify-icon {
-    background-color: #e3ead5;
-    color: #425b32;
+    background-color: #e4f5f2;
+    color: #087f83;
 }
 
 .review-modal-icon.reject-icon {
@@ -1167,15 +1167,15 @@ a {
 /* Payment Summary */
 
 .review-summary {
-    background-color: #f6f2e9;
-    border: 1px solid #e4d9cb;
+    background-color: #f3f6fa;
+    border: 1px solid #dce2e7;
     padding: 16px;
     border-radius: 12px;
     font-size: 14px;
 }
 
 .review-summary strong {
-    color: #33231b;
+    color: #13283e;
     overflow-wrap: anywhere;
     text-align: right;
 }
@@ -1184,21 +1184,21 @@ a {
 
 .payment-review-modal textarea {
     background-color: #ffffff;
-    border: 1px solid #e4d9cb;
+    border: 1px solid #dce2e7;
     border-radius: 10px;
     resize: vertical;
 }
 
 .payment-review-modal textarea:focus {
-    border-color: #a83d1d;
+    border-color: #2563eb;
     box-shadow: 0 0 0 3px rgba(168, 61, 29, 0.1);
 }
 
 /* Review Information */
 
 .payment-review-information {
-    background-color: #f6f2e9;
-    border: 1px solid #e4d9cb;
+    background-color: #f3f6fa;
+    border: 1px solid #dce2e7;
     border-radius: 12px;
     padding: 16px;
     margin-top: 16px;

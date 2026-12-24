@@ -39,6 +39,9 @@ class Car extends Model
     public function getImageUrlAttribute(): ?string
     {
         if (!$this->image) {
+            if (mb_strtolower($this->name) === 'toyota avanza') {
+                return asset('assets/images/figma/2dad0a883db7b512644c92bf4802038f5d5edfec.jpg');
+            }
             return null;
         }
 

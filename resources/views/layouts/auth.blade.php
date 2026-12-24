@@ -2,26 +2,14 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>@yield('title') - Sewa Mobil</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-          rel="stylesheet">
-
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-          rel="stylesheet">
-
-    <link href="{{ asset('assets/css/customer.css') }}"
-          rel="stylesheet">
-
-    <link href="{{ asset('assets/css/auth.css') }}"
-          rel="stylesheet">
+    @include('partials.app-head')
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>@yield('title') - Laju</title>
+    <link rel="stylesheet" href="{{ asset('assets/css/customer.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/laju.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/laju-extra.css') }}">
+    @stack('styles')
 </head>
 
 <body class="auth-body">
@@ -34,7 +22,7 @@
                     <i class="bi bi-car-front-fill"></i>
                 </div>
 
-                <span>Sewa Mobil</span>
+                <span class="wordmark">laju.</span>
 
             </a>
         </div>
@@ -46,10 +34,10 @@
 
     </main>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
+    @include('partials.app-scripts')
 
     @stack('scripts')
 
 </body>
 </html>
+

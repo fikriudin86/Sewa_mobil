@@ -23,8 +23,6 @@
     </div>
 
     <!-- Form pencarian dan filter -->
-     
-    min="{{ now()->format('Y-m-d\TH:i') }}"
     <form action="{{ route('cars.index') }}"
           method="GET"
           class="catalog-filter">

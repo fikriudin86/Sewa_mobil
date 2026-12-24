@@ -205,3 +205,17 @@ Route::middleware(['auth', AdminMiddleware::class])
         ])->name('bookings.reject');
         
     });
+
+Route::middleware(['auth', CustomerMiddleware::class])->group(function () {
+    Route::get('/profile', function () { return view('customer.profile'); })->name('profile.show');
+    Route::patch('/profile', function (\Illuminate\Http\Request $request) {
+        $user = $request->user();
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'email' => ['required', 'email', 'max:255', \Illuminate\Validation\Rule::unique('users', 'email')->ignore($user->id)],
+            'phone' => ['required', 'string', 'max:20'],
+        ]);
+        $user->update($data);
+        return redirect()->route('profile.show')->with('success', 'Profil berhasil disimpan.');
+    })->name('profile.update');
+});
